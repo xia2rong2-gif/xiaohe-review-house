@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fff7e8" />
+    <title>小禾复习屋</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <button class="brand" id="homeButton" aria-label="返回首页">
+          <span class="brand-mark">禾</span>
+          <span>
+            <strong>小禾复习屋</strong>
+            <small>每天进步一点点</small>
+          </span>
+        </button>
+        <div class="top-actions">
+          <div class="star-pill" aria-label="获得的星星">
+            <span>⭐</span><strong id="starCount">0</strong>
+          </div>
+          <button class="icon-button" id="soundButton" aria-label="开关声音" title="开关声音">🔊</button>
+          <button class="parent-button" id="parentButton">家长中心</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="screen active" id="homeScreen">
+          <div class="hero">
+            <div class="hero-copy">
+              <div class="eyebrow">杭州一年级下册 · 2026 春 · 统编语文 / 人教数学</div>
+              <h1>今天和小禾老师<br /><em>发现什么？</em></h1>
+              <p>从一个故事、一个问题出发，边读边猜，找到藏在文字和生活里的秘密。</p>
+              <div class="streak-card">
+                <span class="streak-icon">🌱</span>
+                <div>
+                  <strong id="welcomeText">今天是新的开始</strong>
+                  <small id="streakText">完成一次探索，就能点亮一片叶子</small>
+                </div>
+              </div>
+            </div>
+            <div class="mascot-stage" aria-hidden="true">
+              <div class="sun"></div>
+              <div class="cloud cloud-one"></div>
+              <div class="cloud cloud-two"></div>
+              <div class="mascot">
+                <div class="sprout"><i></i><i></i></div>
+                <div class="face"><b></b><b></b><span></span></div>
+                <div class="body">小禾</div>
+              </div>
+              <span class="floating-note note-one">12 + 7</span>
+              <span class="floating-note note-two">春 风</span>
+            </div>
+          </div>
+
+          <div class="subject-grid">
+            <button class="subject-card chinese" data-subject="lotus">
+              <span class="subject-icon">读</span>
+              <span class="subject-copy">
+                <small>统编语文 · 第六单元</small>
+                <strong>跟着《荷叶圆圆》学表达</strong>
+                <span>发现叠词、动作和想象怎样让文章活起来</span>
+              </span>
+              <span class="subject-arrow">去发现 →</span>
+            </button>
+            <button class="subject-card math" data-subject="market">
+              <span class="subject-icon">探</span>
+              <span class="subject-copy">
+                <small>人教数学 · 数量关系与人民币</small>
+                <strong>欢乐购物街</strong>
+                <span>在杭州小店里付钱、找钱，讲清数量之间的关系</span>
+              </span>
+              <span class="subject-arrow">去帮忙 →</span>
+            </button>
+            <button class="subject-card mixed" data-subject="rain">
+              <span class="subject-icon">想</span>
+              <span class="subject-copy">
+                <small>统编语文 · 第六单元</small>
+                <strong>《要下雨了》自然侦探</strong>
+                <span>找天气证据、读懂对话，再拓展生活里的科学</span>
+              </span>
+              <span class="subject-arrow">去想象 →</span>
+            </button>
+          </div>
+
+          <section class="daily-tip">
+            <span>💡</span>
+            <div>
+              <strong>今天的发现方法</strong>
+              <p id="dailyTip">读到有趣的句子，停下来问一句：“为什么要这样写？”</p>
+            </div>
+          </section>
+        </section>
+
+        <section class="screen practice-screen" id="practiceScreen">
+          <div class="practice-header">
+            <button class="back-button" id="backButton">← 先休息一下</button>
+            <div class="round-info">
+              <span id="subjectLabel">故事探索</span>
+              <div class="progress-track"><i id="progressBar"></i></div>
+              <strong id="questionProgress">第 1 / 5 站</strong>
+            </div>
+          </div>
+
+          <div class="conversation-layout">
+            <aside class="coach-panel">
+              <div class="mini-mascot">
+                <div class="sprout"><i></i><i></i></div>
+                <div class="face"><b></b><b></b><span></span></div>
+              </div>
+              <h2>小禾老师</h2>
+              <p id="coachStatus">没有标准答案，大胆说出你的发现。</p>
+              <div class="round-stars">
+                <span>发现叶片</span>
+                <strong>⭐ <b id="roundStars">0</b></strong>
+              </div>
+              <button class="read-button" id="readButton">🔊 读给我听</button>
+            </aside>
+
+            <section class="chat-card">
+              <div class="chat-log" id="chatLog" aria-live="polite"></div>
+              <div class="answer-area" id="answerArea"></div>
+              <div class="input-row" id="inputRow">
+                <input id="answerInput" autocomplete="off" placeholder="说说你的想法…" />
+                <button id="voiceButton" class="voice-button" aria-label="语音回答">🎙️</button>
+                <button id="submitButton" class="submit-button">说给小禾听</button>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="screen result-screen" id="resultScreen">
+          <div class="result-card">
+            <div class="result-burst">⭐</div>
+            <div class="eyebrow">完成一次探索</div>
+            <h1 id="resultTitle">太棒啦！</h1>
+            <p id="resultSummary"></p>
+            <div class="result-stats">
+              <div><strong id="correctStat">0</strong><span>完成发现</span></div>
+              <div><strong id="starStat">0</strong><span>收集叶片</span></div>
+              <div><strong id="wrongStat">0</strong><span>知识拓展</span></div>
+            </div>
+            <div class="result-actions">
+              <button class="primary-action" id="retryButton">再探索一次</button>
+              <button class="secondary-action" id="resultHomeButton">回到首页</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="parentDialog">
+      <button class="dialog-close" id="closeParentButton" aria-label="关闭">×</button>
+      <div class="eyebrow">家长中心</div>
+      <h2>探索小报告</h2>
+      <p class="dialog-intro">不只记录答案，更关注孩子读过什么、发现过什么。数据只保存在这台设备中。</p>
+      <div class="parent-stats">
+        <div><span>完成探索</span><strong id="completedRounds">0 次</strong></div>
+        <div><span>表达发现</span><strong id="totalCorrect">0 个</strong></div>
+        <div><span>收集叶片</span><strong id="parentStars">0 片</strong></div>
+      </div>
+      <div class="review-box">
+        <h3>最近探索过的知识</h3>
+        <ul id="weakList"><li>完成探索后，这里会出现孩子接触过的知识点。</li></ul>
+      </div>
+      <button class="danger-link" id="resetButton">清空学习记录</button>
+    </dialog>
+
+    <script src="audio/manifest.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
