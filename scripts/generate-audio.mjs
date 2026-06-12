@@ -6,10 +6,10 @@ import path from "node:path";
 const root = path.resolve(import.meta.dirname, "..");
 const preferLocal = process.env.XIAOHE_LOCAL_TTS === "1";
 const source = await readFile(path.join(root, "app.js"), "utf8");
-const lessonStart = source.indexOf("const lessons = ") + "const lessons = ".length;
+const lessonStart = source.indexOf("const lessons = ");
 const lessonEnd = source.indexOf("\n\nconst tips =");
-const lessonSource = source.slice(lessonStart, lessonEnd).trim().replace(/;$/, "");
-const lessons = Function(`"use strict"; return (${lessonSource});`)();
+const lessonSource = source.slice(lessonStart, lessonEnd).trim();
+const lessons = Function(`"use strict"; ${lessonSource}; return lessons;`)();
 const audioDir = path.join(root, "audio");
 await mkdir(audioDir, { recursive: true });
 

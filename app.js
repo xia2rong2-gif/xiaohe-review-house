@@ -167,6 +167,180 @@ const lessons = {
   }
 };
 
+function makeLesson({ label, title, kicker, article, knowledge, explore, create }) {
+  return {
+    label, title, knowledge,
+    article: { kicker, title, text: article },
+    steps: [
+      ...explore.map(([badge, prompt, good, goodReply, other, otherReply, insight]) => ({
+        badge, prompt,
+        options: [{ text: good, reply: goodReply }, { text: other, reply: otherReply }],
+        insight
+      })),
+      {
+        kind: "create",
+        badge: create[0],
+        prompt: create[1],
+        placeholder: create[2],
+        reply: create[3],
+        insight: create[4]
+      }
+    ]
+  };
+}
+
+Object.assign(lessons, {
+  characters: makeLesson({
+    label: "统编语文 · 识字与字词",
+    title: "汉字侦探社",
+    kicker: "期末字词线索卡 · 从偏旁发现字义",
+    article: "清、晴、情、请，看起来很像，却各有自己的任务。<br><br>“清”常和水有关，“晴”常和太阳有关，“情”藏着心里的感受，“请”常在有礼貌地说话时出现。",
+    knowledge: ["形近字", "偏旁表义", "词语搭配", "礼貌用语"],
+    explore: [
+      ["第一站 · 看偏旁猜意思", "为什么“晴天”的“晴”是日字旁？", "晴天能看见明亮的太阳", "日字旁给了我们重要线索：这个字和太阳、天气有关。", "因为晴天会下大雨", "下大雨通常不是晴天。看看“日”这个偏旁，它在提醒我们想太阳。", "遇到不熟悉的字，可以先看偏旁，再结合词语猜意思。"],
+      ["第二站 · 放进句子检查", "“我（请）同学喝水”里的“请”为什么合适？", "这句话在礼貌地邀请别人", "对，“请”常用来表达礼貌的邀请或请求。", "因为这句话在说天气", "这里没有说天气，而是在邀请同学。把字放回句子，才能判断得更准。", "区分形近字，不能只看样子，还要看它放在句子里表达什么。"]
+    ],
+    create: ["第三站 · 你来编线索", "从“清、晴、情、请”中选两个，各说一个词或一句话。", "例如：河水很清。今天是晴天。", "你用词语和句子帮助形近字找到了自己的位置。", "会在语境里使用，才是真正认识了一个字。"]
+  }),
+  poems: makeLesson({
+    label: "统编语文 · 古诗积累",
+    title: "古诗里的画面",
+    kicker: "期末古诗线索卡 · 不只背，还要看见画面",
+    article: "一年级下册的古诗里，有春晓的鸟鸣与风雨，有池上小娃偷采白莲，也有小池里刚露出尖角的小荷。<br><br>诗人常用很少的字，留下一幅可以想象的画。",
+    knowledge: ["古诗画面", "关键词", "人物心情", "积累背诵"],
+    explore: [
+      ["第一站 · 抓关键词", "读到“小荷才露尖尖角”，哪个词最能说明荷叶刚刚长出来？", "才露", "“才露”告诉我们它刚刚出现，“尖尖角”写出了嫩荷叶的形状。", "小池", "小池告诉我们地点，但不能说明荷叶刚长出来。再找表示时间和状态的词。", "理解古诗，可以先圈出最能表现时间、动作和样子的关键词。"],
+      ["第二站 · 猜人物心情", "《池上》里的小娃为什么让人觉得可爱？", "他偷偷采莲，却忘了藏住踪迹", "对，小娃想保密却留下浮萍被划开的痕迹，天真又有趣。", "因为他一直坐着不动", "诗里的小娃撑着小艇去采莲，并不是坐着不动。动作能帮助我们读懂人物。", "古诗不直接写“他很可爱”，而是用动作让我们自己感受到。"]
+    ],
+    create: ["第三站 · 给诗配画", "选择一首学过的古诗，说说你会画上哪些景物和人物。", "例如：我给《小池》画泉眼、树荫、小荷和蜻蜓……", "你把诗句变成了画面，这会让背诵和理解都更牢。", "背古诗时，脑海里有画面，文字就不再是一串孤单的句子。"]
+  }),
+  suns: makeLesson({
+    label: "统编语文 · 第二单元",
+    title: "跟着《四个太阳》学想象",
+    kicker: "课文表达卡 · 想象要有愿望和理由",
+    article: "课文里的“我”为不同季节画了不同颜色的太阳。颜色不是随便选的，每一种颜色都藏着一个愿望，也和那个季节的感受有关。",
+    knowledge: ["想象表达", "季节特点", "因果关系", "仿写"],
+    explore: [
+      ["第一站 · 找颜色的理由", "为什么夏天适合画一个绿绿的太阳？", "绿色让人想到清凉和树荫", "对，作者从夏天炎热的感受出发，让绿色太阳带来清凉。", "因为夏天到处都是雪", "雪更常让人想到冬天。想象虽然大胆，也要和季节感受有联系。", "好的想象不是随便想，它会回应真实的感受和愿望。"],
+      ["第二站 · 发现文章结构", "作者每写一个太阳，都在回答哪两个问题？", "画什么颜色，为什么这样画", "抓到了。颜色带出画面，理由表达愿望，文章就很清楚。", "太阳有多重，离地球多远", "这些是科学问题，但这篇课文重点表达的是颜色和愿望。", "写想象时，用“我想怎样”和“因为怎样”把想法说完整。"]
+    ],
+    create: ["第三站 · 画第五个太阳", "你想画一个什么样的太阳，送给谁？为什么？", "例如：我画一个柔柔的太阳，送给雨天赶路的人……", "你的太阳里藏着关心和理由，想象因此变得有意义。", "想象写作既可以奇妙，也可以表达对别人和生活的关心。"]
+  }),
+  animals: makeLesson({
+    label: "统编语文 · 第五单元",
+    title: "动物儿歌里的秘密",
+    kicker: "识字阅读卡 · 从儿歌认识虫字旁",
+    article: "蜻蜓、蝴蝶、蚯蚓、蚂蚁、蝌蚪、蜘蛛在儿歌里各忙各的。<br><br>许多动物名字带虫字旁，儿歌还用短短的句子写清它们在哪里、做什么。",
+    knowledge: ["虫字旁", "动物习性", "句式规律", "儿歌节奏"],
+    explore: [
+      ["第一站 · 发现共同点", "蜻蜓、蝴蝶、蚂蚁、蜘蛛的名字为什么大多带虫字旁？", "这些字表示的小动物属于古人眼中的虫类", "对，虫字旁常给我们“这可能是一种小动物”的线索。", "因为它们都住在水里", "这些动物生活的地方并不相同。共同线索藏在字的偏旁里。", "偏旁能帮助我们成串认识生字，也能帮助猜测字义。"],
+      ["第二站 · 拆开儿歌句子", "“蜻蜓半空展翅飞”说清了哪两件事？", "蜻蜓在哪里，正在做什么", "对，“半空”是地点，“展翅飞”是动作，短句也能表达得很清楚。", "蜻蜓是什么颜色，喜欢吃什么", "这句没有写颜色和食物。读句子时，要分清写了什么、没写什么。", "“谁 + 在哪里 + 做什么”是观察和表达动物活动的好句式。"]
+    ],
+    create: ["第三站 · 续编动物儿歌", "选择一种小动物，用“谁 + 在哪里 + 做什么”编一句儿歌。", "例如：小猫窗边晒太阳……", "你的句子有角色、有地点、有动作，像一行新的动物儿歌。", "学会句式规律后，可以换内容创造，而不只是背原句。"]
+  }),
+  monkey: makeLesson({
+    label: "统编语文 · 第七单元",
+    title: "《小猴子下山》选择实验室",
+    kicker: "故事思考卡 · 看懂动作和结果",
+    article: "小猴子下山后，看到喜欢的东西就拿，看到更新鲜的又扔掉原来的。最后它去追小兔子，没有追上，只好空着手回家。",
+    knowledge: ["故事顺序", "动作词", "因果关系", "做事目标"],
+    explore: [
+      ["第一站 · 排故事顺序", "为什么讲故事时要按“先看到什么、再做什么”来讲？", "这样才能看清每次选择怎样带来最后结果", "对，顺序把一次次“拿、扔、追”连起来，让我们看懂结局为什么发生。", "因为顺序越乱越有趣", "顺序太乱，读者会不知道小猴子为什么空手回家。", "复述故事时，抓住地点变化和关键动作，就能把故事讲清楚。"],
+      ["第二站 · 理解结局", "小猴子最后为什么空着手回家？", "它总被新东西吸引，没有坚持带好已经得到的东西", "你看到了选择和结果之间的关系。故事是在用经历提醒我们做事要有目标。", "因为所有东西都突然消失了", "东西没有突然消失，是小猴子自己一次次扔掉，又没追上兔子。", "读故事要问“结果是怎样一步步造成的”，而不只记住最后发生什么。"]
+    ],
+    create: ["第三站 · 帮小猴子做计划", "如果重新下山，你会建议小猴子选什么目标，怎样坚持完成？", "例如：今天只带玉米回家，看到别的也先不追……", "你的计划有目标，也有面对诱惑时的办法。", "从故事走向生活，可以把人物的经历变成自己的做事方法。"]
+  }),
+  shapes: makeLesson({
+    label: "人教数学 · 第一单元",
+    title: "图形设计师",
+    kicker: "数学观察卡 · 认识平面图形",
+    article: "桌上有长方形纸、正方形卡片、三角形小旗、圆形杯垫和平行四边形拼片。<br><br>图形设计师不只看名字，还会观察边、角和怎样拼组。",
+    knowledge: ["平面图形", "图形特征", "拼组", "空间想象"],
+    explore: [
+      ["第一站 · 找稳定特征", "怎样向别人说明正方形和长方形不完全一样？", "正方形四条边一样长，长方形对边一样长", "你用边的特点来说明，比只说“看起来不一样”更准确。", "正方形会滚，长方形会飞", "滚和飞不是这两个图形稳定的特点。可以数边、看边的长短。", "认识图形要抓稳定特征：边有几条、角有几个、边的长短怎样。"],
+      ["第二站 · 想象拼组", "两个完全一样的正方形并排放，最可能拼成什么？", "一个长方形", "对，并排后外轮廓有四条边，长和宽不一样，是长方形。", "一个圆形", "正方形的边是直的，并排后不会自动变成弯曲的圆。", "拼图时可以忽略中间的线，观察拼好后的外轮廓。"]
+    ],
+    create: ["第三站 · 设计图案", "用圆形、三角形和长方形设计一个物品，说说每个图形做什么。", "例如：圆形做车轮，长方形做车身……", "你把图形特点用进了设计里。", "数学中的图形不是只用来认名字，还能帮助我们观察和创造。"]
+  }),
+  subtraction: makeLesson({
+    label: "人教数学 · 第二单元",
+    title: "退位减法拆解室",
+    kicker: "计算方法卡 · 20以内退位减法",
+    article: "计算 13 减 6，可以想“6 加几等于 13”，也可以把 6 分成 3 和 3，先从 13 减到 10，再减 3。<br><br>不同方法都在利用已经熟悉的数。",
+    knowledge: ["20以内退位减法", "破十法", "想加算减", "方法比较"],
+    explore: [
+      ["第一站 · 为什么先到10", "算 13 减 6 时，先算 13 减 3 等于 10，有什么好处？", "整十数更容易继续计算", "对，先走到熟悉的 10，再减剩下的 3，就得到 7。", "因为答案一定是10", "10 只是计算过程中的中间站，最后还要减去剩下的 3。", "破十法的关键不是背步骤，而是主动找到容易计算的整十数。"],
+      ["第二站 · 换一条路", "为什么想“6 加几等于 13”也能算出 13 减 6？", "加法和减法表示相反方向的数量关系", "对，因为 6 加 7 等于 13，所以 13 减 6 等于 7。", "因为加号和减号长得很像", "符号样子不是原因。关键是三个数之间的关系可以互相帮助。", "想加算减能把熟悉的加法事实变成减法工具。"]
+    ],
+    create: ["第三站 · 讲你的算法", "选择一道题：12减7或15减8，说说你会怎样算。", "例如：我算12减7，先想7加5等于12……", "你没有只报答案，而是把脑袋里的计算路线讲了出来。", "能解释算法，说明你真正理解了计算方法。"]
+  }),
+  hundreds: makeLesson({
+    label: "人教数学 · 第三单元",
+    title: "百数表寻宝",
+    kicker: "数感探索卡 · 100以内数的认识",
+    article: "百数表像一张数字地图。横着看，数字一个一个变大；竖着看，数字通常增加十。<br><br>每个两位数都可以看成几个十和几个一。",
+    knowledge: ["100以内数", "数位", "数的顺序", "比较大小"],
+    explore: [
+      ["第一站 · 看懂数位", "为什么 47 表示 4 个十和 7 个一，而不是 7 个十和 4 个一？", "十位上的4表示4个十，个位上的7表示7个一", "说得准确。数字所在的位置不同，表示的大小也不同。", "因为4总是比7大", "4 并不总比 7 大。这里要看数字在哪个数位上。", "数位像座位，数字坐在十位和个位上，就有不同的意义。"],
+      ["第二站 · 比较大小", "比较 52 和 49，为什么先看十位就能判断？", "52有5个十，49只有4个十", "对，5 个十已经比 4 个十多，所以不必再比较个位。", "因为2比9小", "只看个位会得到相反判断。比较两位数要从更高的十位开始。", "比较两位数，先看十位；十位相同，再看个位。"]
+    ],
+    create: ["第三站 · 出一个数字谜", "编一个100以内的数字谜，要说清它有几个十、几个一。", "例如：我有6个十和3个一，我是谁？", "你的谜语把数位知识变成了线索。", "能从组成猜数，也能从一个数说组成，数感就会越来越稳。"]
+  }),
+  calculation: makeLesson({
+    label: "人教数学 · 第四单元",
+    title: "百以内加减策略",
+    kicker: "计算策略卡 · 选择更聪明的路线",
+    article: "计算 36 加 20，可以先想 3 个十加 2 个十；计算 36 加 4，可以先凑成 40。<br><br>数字不同，方便的方法也可能不同。",
+    knowledge: ["100以内加减法", "整十数", "凑整", "估算检查"],
+    explore: [
+      ["第一站 · 按数位计算", "36 加 20，为什么只需要让十位发生变化？", "20是2个十，没有增加个位", "对，3 个十加 2 个十变成 5 个十，6 个一不变，所以是 56。", "因为20没有数字", "20 有数字，它表示 2 个十和 0 个一。", "整十数加减可以先看有几个十，再保留不变的个位。"],
+      ["第二站 · 选择凑整", "算 36 加 4，为什么“凑成40”很方便？", "4正好补足36个位缺少的4", "对，6 加 4 得到一个新的十，36 就变成 40。", "因为所有加法答案都是40", "只有这道题正好凑成 40。要先观察数字之间的关系。", "计算前先观察数字，能发现凑整、拆分等更省力的路线。"]
+    ],
+    create: ["第三站 · 当算法推荐员", "给 48加20、48加2、48减8 各推荐一种方便算法。", "例如：48加2可以直接凑成50……", "你在根据数字特点选择方法，而不是机械使用同一步骤。", "熟练计算的核心，是看懂数字并灵活选择方法。"]
+  }),
+  patterns: makeLesson({
+    label: "人教数学 · 找规律",
+    title: "规律研究所",
+    kicker: "规律探索卡 · 发现重复与变化",
+    article: "彩旗按红、黄、蓝、红、黄、蓝排列；数字按 5、10、15、20 变化。<br><br>有的规律在重复，有的规律按照固定的数量增加或减少。",
+    knowledge: ["找规律", "重复规律", "数列规律", "表达规律"],
+    explore: [
+      ["第一站 · 找重复单位", "红、黄、蓝、红、黄、蓝，最小的重复单位是什么？", "红、黄、蓝", "对，这三个颜色组成一组，后面整组重复。", "红、黄、蓝、红、黄、蓝", "整串当然也会重复，但我们要找最小的一组，才能更快预测后面。", "找重复规律时，先圈出最小重复单位。"],
+      ["第二站 · 说清变化", "5、10、15、20 后面为什么是25？", "每次增加5", "对，把“每次增加 5”说清，就能继续写出很多个数。", "因为25看起来顺眼", "规律需要能解释前面每一步，而不只是觉得顺眼。", "发现数列规律后，要用一句话说明每次怎样变化。"]
+    ],
+    create: ["第三站 · 设计规律", "用颜色、动作或数字设计一个规律，让家人猜下一项。", "例如：拍手、跺脚、拍手、跺脚……", "你设计了可以被发现和继续的规律。", "真正理解规律，不只会接着填，还能自己创造并解释。"]
+  }),
+  problems: makeLesson({
+    label: "人教数学 · 解决问题",
+    title: "应用题证据局",
+    kicker: "问题解决卡 · 找有用信息",
+    article: "公园里原来有 28 个小朋友，又来了 10 个；后来有 6 个回家。<br><br>同一个故事可以提出不同问题。先弄清“知道什么、求什么”，才能选择算式。",
+    knowledge: ["解决问题", "筛选信息", "数量关系", "检查答案"],
+    explore: [
+      ["第一站 · 先确定问题", "如果问“现在一共有多少人”，哪些信息有用？", "原来28人，又来10人", "对，求“又来以后的一共”，先把两部分合起来。", "后来6人回家", "这条信息发生在更后面。如果只问“又来以后”，暂时用不到它。", "应用题不是数字都要用。先看问题发生在故事的哪个时刻。"],
+      ["第二站 · 检查答案", "算出 28 加 10 等于 38 后，怎样判断方向大致正确？", "有人来了，总人数应该比28多", "很好。先判断结果应该变大还是变小，可以发现加减方向是否用反。", "只要写得快就一定正确", "速度不能代替检查。用生活意义判断结果，是很有效的检查方法。", "解决问题后要回到故事检查：答案大小合理吗，单位写对了吗？"]
+    ],
+    create: ["第三站 · 一题多问", "根据公园故事，再提出一个需要用减法解决的问题。", "例如：38个小朋友中有6个回家，还剩多少人？", "你改变了问题，也改变了需要使用的数量关系。", "会提出问题，说明你能看懂信息之间可以怎样连接。"]
+  })
+});
+
+const courseCatalog = [
+  ["lotus", "chinese", "读", "统编语文 · 第六单元", "跟着《荷叶圆圆》学表达", "叠词、动作和想象"],
+  ["rain", "chinese", "探", "统编语文 · 第六单元", "《要下雨了》自然侦探", "对话、证据和自然科学"],
+  ["characters", "chinese", "字", "统编语文 · 识字与字词", "汉字侦探社", "偏旁、形近字和语境"],
+  ["poems", "chinese", "诗", "统编语文 · 古诗积累", "古诗里的画面", "关键词、画面和人物心情"],
+  ["suns", "chinese", "想", "统编语文 · 第二单元", "跟着《四个太阳》学想象", "愿望、理由和仿写"],
+  ["animals", "chinese", "虫", "统编语文 · 第五单元", "动物儿歌里的秘密", "偏旁、习性和句式"],
+  ["monkey", "chinese", "讲", "统编语文 · 第七单元", "《小猴子下山》选择实验室", "顺序、动作和因果"],
+  ["shapes", "math", "形", "人教数学 · 第一单元", "图形设计师", "特征、拼组和空间想象"],
+  ["subtraction", "math", "减", "人教数学 · 第二单元", "退位减法拆解室", "破十法和想加算减"],
+  ["hundreds", "math", "数", "人教数学 · 第三单元", "百数表寻宝", "数位、顺序和比较"],
+  ["calculation", "math", "算", "人教数学 · 第四单元", "百以内加减策略", "整十、凑整和检查"],
+  ["market", "math", "买", "人教数学 · 第六单元", "欢乐购物街", "人民币和数量关系"],
+  ["patterns", "math", "规", "人教数学 · 找规律", "规律研究所", "重复、变化和创造"],
+  ["problems", "math", "问", "人教数学 · 解决问题", "应用题证据局", "信息、问题和检查"]
+];
+
 const tips = [
   "读课文时，把人物、动作和说的话连起来想。",
   "回答阅读问题时，回到原文找一句证据。",
@@ -183,7 +357,7 @@ const state = { lessonId: "lotus", step: 0, leaves: 0, sound: true, data: loadDa
 const speechState = { runId: 0, timer: null, voice: null, audio: null };
 
 function loadData() {
-  const fallback = { stars: 0, rounds: 0, correct: 0, weak: {} };
+  const fallback = { stars: 0, rounds: 0, correct: 0, weak: {}, completed: {} };
   try { return { ...fallback, ...JSON.parse(localStorage.getItem("xiaohe-review")) }; }
   catch { return fallback; }
 }
@@ -211,7 +385,24 @@ function updateStats() {
 
 function showScreen(id) {
   screens.forEach(screen => screen.classList.toggle("active", screen.id === id));
+  if (id === "homeScreen") renderCourseMap(document.querySelector("[data-filter].active")?.dataset.filter || "all");
   window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderCourseMap(filter = "all") {
+  const courseMap = document.querySelector("#courseMap");
+  const visible = courseCatalog.filter(([, subject]) => filter === "all" || subject === filter);
+  courseMap.innerHTML = visible.map(([id, subject, icon, unit, title, summary]) => `
+    <button class="subject-card ${subject} ${state.data.completed?.[id] ? "completed" : ""}" data-subject="${id}">
+      <span class="subject-icon">${icon}</span>
+      <span class="subject-copy">
+        <small>${unit}</small>
+        <strong>${title}</strong>
+        <span>${summary}</span>
+      </span>
+      <span class="subject-arrow">去探索 →</span>
+    </button>
+  `).join("");
 }
 
 function addMessage(text, who = "teacher", className = "") {
@@ -303,6 +494,8 @@ function finishLesson() {
   state.data.stars += state.leaves;
   state.data.rounds += 1;
   state.data.correct += lesson.steps.length;
+  state.data.completed ||= {};
+  state.data.completed[state.lessonId] = (state.data.completed[state.lessonId] || 0) + 1;
   lesson.knowledge.forEach(topic => state.data.weak[topic] = (state.data.weak[topic] || 0) + 1);
   saveData();
   document.querySelector("#progressBar").style.width = "100%";
@@ -448,7 +641,14 @@ function speakWithBrowser(text, style, runId) {
   speakNext(0);
 }
 
-document.querySelectorAll("[data-subject]").forEach(button => button.addEventListener("click", () => startPractice(button.dataset.subject)));
+document.querySelector("#courseMap").addEventListener("click", event => {
+  const card = event.target.closest("[data-subject]");
+  if (card) startPractice(card.dataset.subject);
+});
+document.querySelectorAll("[data-filter]").forEach(button => button.addEventListener("click", () => {
+  document.querySelectorAll("[data-filter]").forEach(item => item.classList.toggle("active", item === button));
+  renderCourseMap(button.dataset.filter);
+}));
 document.querySelector("#submitButton").addEventListener("click", submitThought);
 answerInput.addEventListener("keydown", event => { if (event.key === "Enter") submitThought(); });
 document.querySelector("#readButton").addEventListener("click", () => {
@@ -474,8 +674,9 @@ document.querySelector("#parentButton").addEventListener("click", () => { update
 document.querySelector("#closeParentButton").addEventListener("click", () => parentDialog.close());
 document.querySelector("#resetButton").addEventListener("click", () => {
   if (confirm("确定清空全部学习记录吗？")) {
-    state.data = { stars: 0, rounds: 0, correct: 0, weak: {} };
+    state.data = { stars: 0, rounds: 0, correct: 0, weak: {}, completed: {} };
     saveData();
+    renderCourseMap();
     parentDialog.close();
   }
 });
@@ -495,3 +696,4 @@ if ("speechSynthesis" in window) {
   speechSynthesis.addEventListener("voiceschanged", chooseChineseVoice);
 }
 updateStats();
+renderCourseMap();

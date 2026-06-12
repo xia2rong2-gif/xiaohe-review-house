@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#fff7e8" />
     <title>小禾复习屋</title>
-    <link rel="stylesheet" href="styles.css?v=20260612-2" />
+    <link rel="stylesheet" href="styles.css?v=20260612-3" />
   </head>
   <body>
     <div class="app-shell">
@@ -55,34 +55,20 @@
             </div>
           </div>
 
-          <div class="subject-grid">
-            <button class="subject-card chinese" data-subject="lotus">
-              <span class="subject-icon">读</span>
-              <span class="subject-copy">
-                <small>统编语文 · 第六单元</small>
-                <strong>跟着《荷叶圆圆》学表达</strong>
-                <span>发现叠词、动作和想象怎样让文章活起来</span>
-              </span>
-              <span class="subject-arrow">去发现 →</span>
-            </button>
-            <button class="subject-card math" data-subject="market">
-              <span class="subject-icon">探</span>
-              <span class="subject-copy">
-                <small>人教数学 · 数量关系与人民币</small>
-                <strong>欢乐购物街</strong>
-                <span>在杭州小店里付钱、找钱，讲清数量之间的关系</span>
-              </span>
-              <span class="subject-arrow">去帮忙 →</span>
-            </button>
-            <button class="subject-card mixed" data-subject="rain">
-              <span class="subject-icon">想</span>
-              <span class="subject-copy">
-                <small>统编语文 · 第六单元</small>
-                <strong>《要下雨了》自然侦探</strong>
-                <span>找天气证据、读懂对话，再拓展生活里的科学</span>
-              </span>
-              <span class="subject-arrow">去想象 →</span>
-            </button>
+          <section class="curriculum-section">
+            <div class="curriculum-heading">
+              <div>
+                <div class="eyebrow">期末教材探索地图</div>
+                <h2>选择今天要探索的单元</h2>
+              </div>
+              <div class="course-filters" aria-label="课程分类">
+                <button class="active" data-filter="all">全部</button>
+                <button data-filter="chinese">语文</button>
+                <button data-filter="math">数学</button>
+              </div>
+            </div>
+            <div class="course-map" id="courseMap"></div>
+          </section>
           </div>
 
           <section class="daily-tip">
@@ -168,7 +154,7 @@
       <button class="danger-link" id="resetButton">清空学习记录</button>
     </dialog>
 
-    <script src="audio/manifest.js?v=20260612-2"></script>
-    <script src="app.js?v=20260612-2"></script>
+    <script src="audio/manifest.js?v=20260612-3"></script>
+    <script src="app.js?v=20260612-3"></script>
   </body>
 </html>
