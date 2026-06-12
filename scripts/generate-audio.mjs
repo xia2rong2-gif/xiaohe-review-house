@@ -78,7 +78,7 @@ async function runJob(job) {
     return;
   }
   const localFile = `${job.base}.m4a`;
-  if (await fileIsReady(localFile)) {
+  if (preferLocal && await fileIsReady(localFile)) {
     job.file = localFile;
     generated.add(job.file);
     completed += 1;
@@ -106,29 +106,31 @@ async function runJob(job) {
     }
     await new Promise(resolve => setTimeout(resolve, attempt * 1000));
   }
-  const aiffPath = path.join(audioDir, `${job.base}.aiff`);
-  const localPath = path.join(audioDir, localFile);
-  const localSucceeded = await new Promise(resolve => {
-    const process = spawn("say", [
-      "-v", "Flo (中文（中国大陆）)",
-      "-r", settings.localRate,
-      "-o", aiffPath,
-      job.text
-    ], { stdio: "ignore" });
-    process.on("exit", code => resolve(code === 0));
-  });
-  if (localSucceeded) {
-    const converted = await new Promise(resolve => {
-      const process = spawn("afconvert", [aiffPath, localPath, "-f", "m4af", "-d", "aac"], { stdio: "ignore" });
+  if (preferLocal) {
+    const aiffPath = path.join(audioDir, `${job.base}.aiff`);
+    const localPath = path.join(audioDir, localFile);
+    const localSucceeded = await new Promise(resolve => {
+      const process = spawn("say", [
+        "-v", "Flo (中文（中国大陆）)",
+        "-r", settings.localRate,
+        "-o", aiffPath,
+        job.text
+      ], { stdio: "ignore" });
       process.on("exit", code => resolve(code === 0));
     });
-    await unlink(aiffPath).catch(() => {});
-    if (converted && await fileIsReady(localFile)) {
-      job.file = localFile;
-      generated.add(job.file);
-      completed += 1;
-      console.log(`[${completed}/${jobs.length}] local: ${job.text.slice(0, 28)}`);
-      return;
+    if (localSucceeded) {
+      const converted = await new Promise(resolve => {
+        const process = spawn("afconvert", [aiffPath, localPath, "-f", "m4af", "-d", "aac"], { stdio: "ignore" });
+        process.on("exit", code => resolve(code === 0));
+      });
+      await unlink(aiffPath).catch(() => {});
+      if (converted && await fileIsReady(localFile)) {
+        job.file = localFile;
+        generated.add(job.file);
+        completed += 1;
+        console.log(`[${completed}/${jobs.length}] local: ${job.text.slice(0, 28)}`);
+        return;
+      }
     }
   }
   completed += 1;
@@ -154,3 +156,4 @@ if (generated.size === jobs.length) {
   }
 }
 console.log(`Generated ${jobs.length} neural voice clips.`);
+if (generated.size !== jobs.length) process.exitCode = 1;
