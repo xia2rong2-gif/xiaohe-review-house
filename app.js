@@ -338,13 +338,35 @@ function stopSpeaking() {
 }
 
 function speechSegments(text) {
-  const clean = text
-    .replace(/<br\s*\/?>/gi, "。")
-    .replace(/<[^>]*>/g, "")
-    .replace(/\s+/g, " ")
+  const clean = speechText(text)
     .replace(/([。！？；])(?=[^”])/g, "$1 ")
     .trim();
   return clean.match(/[^，。！？；：、]+[，。！？；：、”]?/g)?.map(part => part.trim()).filter(Boolean) || [];
+}
+
+function speechKey(text) {
+  return text
+    .replace(/<br\s*\/?>/gi, "。")
+    .replace(/<[^>]*>/g, "")
+    .replace(/\s+/g, " ")
+    .replace(/[。！？；]{2,}/g, marks => marks.includes("！") ? "！" : marks.includes("？") ? "？" : "。")
+    .replace(/([！？])。/g, "$1")
+    .trim();
+}
+
+function speechText(text) {
+  return speechKey(text)
+    .replace(/[“”《》]/g, "")
+    .replace(/[_＿]{2,}/g, "空白处")
+    .replace(/\s*\+\s*/g, " 加 ")
+    .replace(/\s*-\s*/g, " 减 ")
+    .replace(/\s*=\s*/g, " 等于 ")
+    .replace(/\s*·\s*/g, "，")
+    .replace(/：/g, "，")
+    .replace(/[。！？；]{2,}/g, marks => marks.includes("！") ? "！" : marks.includes("？") ? "？" : "。")
+    .replace(/([！？])。/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 function segmentSettings(segment, style) {
@@ -383,10 +405,6 @@ function speak(text, style = "question") {
     return;
   }
   speakWithBrowser(text, style, runId);
-}
-
-function speechKey(text) {
-  return text.replace(/<br\s*\/?>/gi, "。").replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
 }
 
 function finishSpeaking(runId) {
